@@ -3,20 +3,11 @@
 Complete set of AI agent skills for content creation, including AI video editor, writing scripts, storyboard,
 scheduling to social media, and setting up DM automations to drive sales.
 
-![100 looks from one take: effects, themes, filters, captions, text, 3D, charts, app UI, transitions and finished reels](gallery/showcase/showcase-16x9.jpg)
+## Beyond2Dex preview
 
-<table>
-<tr>
-<td><video src="https://github.com/user-attachments/assets/149e3696-3a25-4556-acd2-c43e0c1fb3ca" controls></video></td>
-<td><video src="https://github.com/user-attachments/assets/f262ba4e-1462-467f-b69c-c5422015d6f6" controls></video></td>
-<td><video src="https://github.com/user-attachments/assets/91ab3a73-bae9-485a-a6c3-ada4370a9d89" controls></video></td>
-</tr>
-<tr>
-<td>One raw take, edited by Claude</td>
-<td>20 effects from the library</td>
-<td>Faceless: a script, a free voice and a narrator</td>
-</tr>
-</table>
+| Club set | White jersey set | Green cap set |
+| --- | --- | --- |
+| [![DJ and crowd under club lights](gallery/showcase/dj-club.jpg)](gallery/showcase/dj-club.jpg) | [![DJ mixing in a white jersey](gallery/showcase/dj-white-jersey.jpg)](gallery/showcase/dj-white-jersey.jpg) | [![DJ mixing in a green cap](gallery/showcase/dj-green-cap.jpg)](gallery/showcase/dj-green-cap.jpg) |
 
 ## Install
 
@@ -68,8 +59,6 @@ This all runs locally on your computer, consuming only tokens, using any AI agen
 And every scene edit runs in PARALLEL - this means you can give feedback on one scene, let Claude/Agent edit it, while
 you’re providing feedback on another scene. Just this saves HOURS.
 
-![The review page: the video, a note box and a timeline of sections](docs/readme/editor.jpg)
-
 More prompts, effects, themes and settings: [docs/GUIDE.md](docs/GUIDE.md). For developers: [docs/REFERENCE.md](docs/REFERENCE.md).
 
 ## What's included
@@ -82,7 +71,7 @@ More prompts, effects, themes and settings: [docs/GUIDE.md](docs/GUIDE.md). For 
 | <img src="docs/readme/themes/minimal.jpg" width="110" alt="minimal"> | `minimal` | Quiet product-launch explainer: one object centred on a near-black canvas, one line of text. |
 | <img src="docs/readme/themes/gta6.jpg" width="110" alt="gta6"> | `gta6` | Comic-panel coastal sunset: angled panels, pink-to-orange skies, inked outlines. |
 | <img src="docs/readme/themes/editorial.jpg" width="110" alt="editorial"> | `editorial` | Magazine page: daylight paper, aubergine ink, a condensed serif with an italic accent word, hairline rules. |
-| <img src="docs/readme/themes/glass.jpg" width="110" alt="glass"> | `glass` | Frosted glass for fast, professional edits: milky or smoked glass cards with big rounded corners. |
+| — | `glass` | Frosted glass for fast, professional edits: milky or smoked glass cards with big rounded corners. |
 | <img src="docs/readme/themes/fashion.jpg" width="110" alt="fashion"> | `fashion` | Fashion film: the footage carries everything, one short white word at a time. |
 | <img src="docs/readme/themes/futuristic.jpg" width="110" alt="futuristic"> | `futuristic` | Sci-fi interface: thin glowing line-work, notched frames, corner brackets, mono readouts in cyan. |
 | <img src="docs/readme/themes/comic.jpg" width="110" alt="comic"> | `comic` | Print comic: flat primary colours, halftone dots, thick ink, bursts and speech balloons. |
@@ -98,38 +87,38 @@ More prompts, effects, themes and settings: [docs/GUIDE.md](docs/GUIDE.md). For 
 
 | Preview | Effect | What it does |
 | --- | --- | --- |
-| <img src="docs/readme/effects/gta6_poster.jpg" width="110" alt="gta6_poster"> | `gta6_poster` | Turns you into a game-cover poster with the hook in bold type, then snaps back to live. |
-| <img src="docs/readme/effects/text_behind_slice.jpg" width="110" alt="text_behind_slice"> | `text_behind_slice` | Big title behind you on a colour card; a cut line slices it and the halves slide apart. |
-| <img src="docs/readme/effects/reel_flythrough.jpg" width="110" alt="reel_flythrough"> | `reel_flythrough` | The shot shrinks into a card and the camera flies through playing reels. |
-| <img src="docs/readme/effects/ai_prompt.jpg" width="110" alt="ai_prompt"> | `ai_prompt` | A chat box above your head types the ask as you say it, then sends it. |
-| <img src="docs/readme/effects/edit_preview.jpg" width="110" alt="edit_preview"> | `edit_preview` | The shot shrinks into an "Editing with…" card and plays sped up with a progress line. |
-| <img src="docs/readme/effects/raw_vs_edit.jpg" width="110" alt="raw_vs_edit"> | `raw_vs_edit` | Raw and edited cards play the same moment side by side; the edited one grows to full screen. |
-| <img src="docs/readme/effects/feed_scroll.jpg" width="110" alt="feed_scroll"> | `feed_scroll` | A phone card above your head swipes through reels, each with its view count. |
-| <img src="docs/readme/effects/storyboard_pages.jpg" width="110" alt="storyboard_pages"> | `storyboard_pages` | Storyboard pages above your head, a thumbnail and a line per shot; the pages flip. |
-| <img src="docs/readme/effects/insights_zoom.jpg" width="110" alt="insights_zoom"> | `insights_zoom` | A reel-insights card slides in, the numbers count up and the camera pushes into the views. |
-| <img src="docs/readme/effects/catalog_grid.jpg" width="110" alt="catalog_grid"> | `catalog_grid` | End card: "Comment KEYWORD" over a numbered grid of reels that fills in tile by tile. |
-| <img src="docs/readme/effects/lines_of_light.jpg" width="110" alt="lines_of_light"> | `lines_of_light` | The room goes dark and thin neon lines draw an editing timeline behind you. |
-| <img src="docs/readme/effects/spatial-windows.jpg" width="110" alt="spatial-windows"> | `spatial-windows` | Frosted glass windows float in the air around you, some behind you, with live stats and charts. Works in every theme. |
+| — | `gta6_poster` | Turns you into a game-cover poster with the hook in bold type, then snaps back to live. |
+| — | `text_behind_slice` | Big title behind you on a colour card; a cut line slices it and the halves slide apart. |
+| — | `reel_flythrough` | The shot shrinks into a card and the camera flies through playing reels. |
+| — | `ai_prompt` | A chat box above your head types the ask as you say it, then sends it. |
+| — | `edit_preview` | The shot shrinks into an "Editing with…" card and plays sped up with a progress line. |
+| — | `raw_vs_edit` | Raw and edited cards play the same moment side by side; the edited one grows to full screen. |
+| — | `feed_scroll` | A phone card above your head swipes through reels, each with its view count. |
+| — | `storyboard_pages` | Storyboard pages above your head, a thumbnail and a line per shot; the pages flip. |
+| — | `insights_zoom` | A reel-insights card slides in, the numbers count up and the camera pushes into the views. |
+| — | `catalog_grid` | End card: "Comment KEYWORD" over a numbered grid of reels that fills in tile by tile. |
+| — | `lines_of_light` | The room goes dark and thin neon lines draw an editing timeline behind you. |
+| — | `spatial-windows` | Frosted glass windows float in the air around you, some behind you, with live stats and charts. Works in every theme. |
 | <img src="docs/readme/effects/composer.jpg" width="110" alt="composer"> | `composer` | Claude app: your clip attached, the slash command typed on the keyboard with autocomplete. |
-| <img src="docs/readme/effects/chat.jpg" width="110" alt="chat"> | `chat` | Claude app: your command as a pill, the spinning spark and "Editing with…", then the reply. |
+| — | `chat` | Claude app: your command as a pill, the spinning spark and "Editing with…", then the reply. |
 | <img src="docs/readme/effects/greeting.jpg" width="110" alt="greeting"> | `greeting` | Claude app: a new chat where a short message is typed key by key and sent. |
-| <img src="docs/readme/effects/prompt.jpg" width="110" alt="prompt"> | `prompt` | Claude app: the composer as a floating card, the prompt typing letter by letter. |
-| <img src="docs/readme/effects/worklog.jpg" width="110" alt="worklog"> | `worklog` | Claude at work: a dark card listing the steps of the job, each one lighting up as it finishes. |
-| <img src="docs/readme/effects/style-scan.jpg" width="110" alt="style-scan"> | `style-scan` | Claude learning a style: reel covers stream into the spinning spark. |
-| <img src="docs/readme/effects/terminal.jpg" width="110" alt="terminal"> | `terminal` | Claude Code in a terminal window: `claude` is typed and the request goes in. |
+| — | `prompt` | Claude app: the composer as a floating card, the prompt typing letter by letter. |
+| — | `worklog` | Claude at work: a dark card listing the steps of the job, each one lighting up as it finishes. |
+| — | `style-scan` | Claude learning a style: reel covers stream into the spinning spark. |
+| — | `terminal` | Claude Code in a terminal window: `claude` is typed and the request goes in. |
 | <img src="docs/readme/effects/edit-hook.jpg" width="110" alt="edit-hook"> | `edit-hook` | Opening hook: an "editing your video…" status pill above your head, then the title slams in. |
-| <img src="docs/readme/effects/agent-rain.jpg" width="110" alt="agent-rain"> | `agent-rain` | Little Claude agents tumble down over the picture. |
-| <img src="docs/readme/effects/stamp.jpg" width="110" alt="stamp"> | `stamp` | A small "Edited by Claude" pill on a full-screen result. |
+| — | `agent-rain` | Little Claude agents tumble down over the picture. |
+| — | `stamp` | A small "Edited by Claude" pill on a full-screen result. |
 | <img src="docs/readme/effects/endcard.jpg" width="110" alt="endcard"> | `endcard` | Claude answers the comment keyword and a card of results resolves from pixels. |
-| <img src="docs/readme/effects/comment-dm.jpg" width="110" alt="comment-dm"> | `comment-dm` | Instagram: a viewer comments your keyword, then your auto-DM arrives. |
-| <img src="docs/readme/effects/dm-send.jpg" width="110" alt="dm-send"> | `dm-send` | Instagram: a message thread where your outgoing messages pop in one after another. |
-| <img src="docs/readme/effects/feed-scroll.jpg" width="110" alt="feed-scroll"> | `feed-scroll` | Instagram: a phone card swipes up through your reels, each with its view count. |
-| <img src="docs/readme/effects/insights-zoom.jpg" width="110" alt="insights-zoom"> | `insights-zoom` | Instagram: a reel-insights card with numbers counting up and a highlighted stat. |
-| <img src="docs/readme/effects/platform-orbit.jpg" width="110" alt="platform-orbit"> | `platform-orbit` | Nine platform badges spin in a tilted ring around your head. |
-| <img src="docs/readme/effects/strike-checklist.jpg" width="110" alt="strike-checklist"> | `strike-checklist` | Big uppercase items above your head, each crossed out in red on its cue. |
-| <img src="docs/readme/effects/app-strike.jpg" width="110" alt="app-strike"> | `app-strike` | Editing-app tiles pop in and get red crosses. |
-| <img src="docs/readme/effects/screen-scroll.jpg" width="110" alt="screen-scroll"> | `screen-scroll` | A browser window scrolls down a tall screenshot with a cursor, like a screen recording. |
-| <img src="docs/readme/effects/proof-deck.jpg" width="110" alt="proof-deck"> | `proof-deck` | Stills from the finished edit are dealt like tilted cards behind you. |
+| — | `comment-dm` | Instagram: a viewer comments your keyword, then your auto-DM arrives. |
+| — | `dm-send` | Instagram: a message thread where your outgoing messages pop in one after another. |
+| — | `feed-scroll` | Instagram: a phone card swipes up through your reels, each with its view count. |
+| — | `insights-zoom` | Instagram: a reel-insights card with numbers counting up and a highlighted stat. |
+| — | `platform-orbit` | Nine platform badges spin in a tilted ring around your head. |
+| — | `strike-checklist` | Big uppercase items above your head, each crossed out in red on its cue. |
+| — | `app-strike` | Editing-app tiles pop in and get red crosses. |
+| — | `screen-scroll` | A browser window scrolls down a tall screenshot with a cursor, like a screen recording. |
+| — | `proof-deck` | Stills from the finished edit are dealt like tilted cards behind you. |
 | <img src="docs/readme/effects/backdrop.jpg" width="110" alt="backdrop"> | `backdrop` | An accent-colour background with soft top-light and a drifting grid. |
 
 **Everything else**
@@ -147,7 +136,7 @@ More prompts, effects, themes and settings: [docs/GUIDE.md](docs/GUIDE.md). For 
 | **Your style** | Your colours, fonts and captions, remembered for every next video. |
 | **Writing and posting** | brand-brief, post-writer, post-grader, viral-hooks, repurpose, post-scheduler |
 
-Browse it all playing live on the dashboard.
+Browse the full catalog and live graphics on the dashboard.
 
 ### Project layout
 
@@ -180,7 +169,7 @@ contentskills/
 ├── templates/           Reusable video structures (for example "compare-videos"), independent of the theme
 ├── examples/            Two complete projects to learn from: faceless-ai-voice and talking-head
 ├── dashboard/           The local web app: dashboard, My videos and the gallery (npm run link opens it)
-├── gallery/             Finished reels and the showcase sheet at the top of this page
+├── gallery/             DJ contact sheets and example reels
 ├── settings/            defaults.json, plus user.example.json as the template for your own settings
 ├── style/               profile.example.json, the template for your look and learnt tastes
 ├── docs/                GUIDE.md (for users) and REFERENCE.md (storyboard formats, every command)

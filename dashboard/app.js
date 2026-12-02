@@ -49,6 +49,12 @@ for (const id of COMMON_CATS) {
 }
 const byId = Object.fromEntries(catalogs.map(c => [c.id, c]));
 const SAMPLE = '/library/_shared/sample/clip.mp4';
+const DJ_STILLS = {moments: '01', effects: '02', transitions: '03'};
+const sampleStill = category => h('img', {
+  src: `/library/ui/instagram/assets/reels/${DJ_STILLS[category]}.jpg`,
+  alt: 'Beyond2Dex DJ sample',
+  loading: 'lazy',
+});
 const words = (await json('/library/_shared/sample/words.json')).words;
 
 await loadThemeFonts(THEME);   // every font in the theme, for specimens and caption styles
@@ -83,15 +89,10 @@ audio.addEventListener('timeupdate', () => { if (playingBar && audio.duration) p
 const cardText = (name, id, description, tag) => h('div', {class: 'body'},
   tag && h('span', {class: 'tag'}, tag), h('h3', {}, name), h('span', {class: 'id'}, id), h('p', {}, description));
 
-/** A looping clip: effects and transitions. */
+// The bundled effect and transition clips were rendered from the upstream demo source.
 function effectCard(item, category = 'effects') {
-  const unready = h('div', {style: 'display:grid;place-items:center;height:100%;min-height:120px;color:var(--muted,#aaa);font:12px system-ui'}, 'Preview unavailable');
-  const video = item.src ? loopVideo(`${dir(category)}/${item.src}`) : null;
-  const card = h('button', {class: 'card', style: `--ratio:${item.portrait ? '9/16' : '470/450'}`, onclick: () => openModal(category, item)},
-    h('div', {class: 'media'}, video ?? unready), cardText(item.name, item.id, item.description, item.group));
-  card.activate = () => video?.play().catch(() => {});
-  card.deactivate = () => video?.pause();
-  return card;
+  return h('button', {class: 'card', style: '--ratio:9/16', onclick: () => openModal(category, item)},
+    h('div', {class: 'media'}, sampleStill(category)), cardText(item.name, item.id, item.description, item.group));
 }
 
 function pieceCard(category, item) {
@@ -218,13 +219,11 @@ function openModal(category, item) {
   audio.pause(); modalCleanup(); modalCleanup = () => {};
   let snippet, path, controls = null, ratio = '1';
   if (category === 'effects' || category === 'transitions' || category === 'moments') {
-    ratio = item.portrait ? '9/16' : '470/450';
-    const media = item.src ? h('video', {src: `${dir(category)}/${item.src}`, loop: true, controls: true, autoplay: true, playsinline: true, muted: true})      // everything starts muted; unmute with the player's controls
-      : h('div', {style: 'display:grid;place-items:center;height:100%;color:var(--muted,#aaa);font:13px system-ui'}, 'Preview unavailable');
-    stage.replaceChildren(h('div', {class: 'frame', style: `--ratio:${ratio}`}, media));
+    ratio = '9/16';
+    stage.replaceChildren(h('div', {class: 'frame', style: `--ratio:${ratio}`}, sampleStill(category)));
+    controls = h('p', {}, 'DJ sample still. Apply this preset in a storyboard to see it in action.');
     snippet = {effects: `{"effect": {"name": "${item.id}", "amount": 0.4, "where": "in"}}`, transitions: `{"transition": {"name": "${item.id}", "seconds": 0.5}}`,
       moments: `{"name": "${item.id}", "at": 0, "seconds": 3, "where": "all", "amount": 1, "props": {}}`}[category];
-    path = item.src ? `${dir(category).slice(1)}/${item.src}` : null;
   } else if (category === 'captions') {
     ratio = '9/16';
     const video = h('video', {src: SAMPLE, loop: true, controls: true, autoplay: true, playsinline: true, muted: true});

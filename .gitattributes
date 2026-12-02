@@ -8,3 +8,5 @@
 library/themes/*/art/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 library/themes/*/art/**/*.png filter=lfs diff=lfs merge=lfs -text
 library/themes/*/art/**/*.webp filter=lfs diff=lfs merge=lfs -text
+# The lightweight dashboard sample is bundled directly with the repository.
+library/_shared/sample/clip.mp4 -filter -diff -merge -text
