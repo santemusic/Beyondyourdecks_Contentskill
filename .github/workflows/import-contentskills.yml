@@ -1,8 +1,6 @@
 name: Import contentskills
 on:
-  push:
-    paths:
-      - '.github/workflows/import-contentskills.yml'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
