@@ -60,7 +60,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.4, medianShot: 2.0, textOnScreen: 0.5 },
     instructions: [
       "# Editorial — Video Style Instructions",
-      "- Base Theme: Built-in `editorial` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `editorial` theme in Beyond Your Desks.",
       "- Look & Feel: Daylight magazine aesthetic, refined serif title cards, clean hairline dividers.",
       "- Pacing: Calm, confident ~2.0s median shot cadence — trim dead air without frantic jump cuts.",
       "- Captions: Crisp 3-word boxed lower-thirds with subtle accent highlight on emphasis words.",
@@ -78,7 +78,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.35, medianShot: 2.4, textOnScreen: 0.4 },
     instructions: [
       "# Minimal — Video Style Instructions",
-      "- Base Theme: Built-in `minimal` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `minimal` theme in Beyond Your Desks.",
       "- Look & Feel: Quiet near-black negative space, one focal object or thought per beat, zero visual noise.",
       "- Pacing: Deliberate ~2.4s median shot rhythm so the message lands with authority.",
       "- Captions: Clean white lower-third lines (3 words max), ultra-subtle opacity box, no flashy effects.",
@@ -96,7 +96,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.55, medianShot: 1.7, textOnScreen: 0.6 },
     instructions: [
       "# Modern — Video Style Instructions",
-      "- Base Theme: Built-in `modern` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `modern` theme in Beyond Your Desks.",
       "- Look & Feel: Charcoal studio base, bold kinetic hook opener, crisp motion callouts.",
       "- Pacing: Punchy ~1.7s average shot pace with snappy dead-air removal for high retention.",
       "- Captions: High-contrast 3-word bold Montserrat captions with bright cyan emphasis pops.",
@@ -114,7 +114,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.45, medianShot: 1.9, textOnScreen: 0.55 },
     instructions: [
       "# Glass — Video Style Instructions",
-      "- Base Theme: Built-in `glass` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `glass` theme in Beyond Your Desks.",
       "- Look & Feel: Frosted translucent glassmorphic cards, soft rounded UI badges, subtle glow borders.",
       "- Pacing: Smooth ~1.9s rhythm with ease-out card transitions whenever citing stats or steps.",
       "- Captions: Clean semi-translucent frosted caption pill with luminous blue word highlights.",
@@ -132,7 +132,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.5, medianShot: 1.8, textOnScreen: 0.6 },
     instructions: [
       "# Futuristic — Video Style Instructions",
-      "- Base Theme: Built-in `futuristic` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `futuristic` theme in Beyond Your Desks.",
       "- Look & Feel: Sci-fi HUD framing, cyan corner brackets, animated telemetry/stat readouts.",
       "- Pacing: Crisp ~1.8s technical cut cadence paired with subtle synth/UI transition SFX.",
       "- Captions: Uppercase geometric captions with glowing cyan highlight accents.",
@@ -150,7 +150,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.6, medianShot: 1.5, textOnScreen: 0.65 },
     instructions: [
       "# Comic — Video Style Instructions",
-      "- Base Theme: Built-in `comic` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `comic` theme in Beyond Your Desks.",
       "- Look & Feel: High-energy print comic frames, halftone texture, thick black ink outlines.",
       "- Pacing: Fast ~1.5s punchy cuts with pop-in speech/callout panels and comic SFX hits.",
       "- Captions: Big 2-word bold uppercase captions inside high-contrast yellow/ink boxes.",
@@ -168,7 +168,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.55, medianShot: 1.6, textOnScreen: 0.6 },
     instructions: [
       "# GTA 6 — Video Style Instructions",
-      "- Base Theme: Built-in `gta6` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `gta6` theme in Beyond Your Desks.",
       "- Look & Feel: Warm Miami sunset grade, angled inked title slats, dramatic contrast.",
       "- Pacing: Energetic ~1.6s storytelling cadence with bold intro title card and quick transitions.",
       "- Captions: Bold uppercase captions with sunset-coral word highlights.",
@@ -186,7 +186,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.35, medianShot: 2.3, textOnScreen: 0.35 },
     instructions: [
       "# Fashion — Video Style Instructions",
-      "- Base Theme: Built-in `fashion` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `fashion` theme in Beyond Your Desks.",
       "- Look & Feel: Aesthetic-first framing where raw video carries the mood with near-zero overlays.",
       "- Pacing: Unhurried ~2.3s editorial cuts — never over-edited or cluttered.",
       "- Captions: One crisp white word at a time with generous letter-spacing and no heavy background box.",
@@ -204,7 +204,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.4, medianShot: 2.1, textOnScreen: 0.45 },
     instructions: [
       "# Lifestyle — Video Style Instructions",
-      "- Base Theme: Built-in `lifestyle` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `lifestyle` theme in Beyond Your Desks.",
       "- Look & Feel: Warm natural sunlit color grade, authentic everyday UGC camera feel.",
       "- Pacing: Conversational ~2.1s cadence that feels like talking to a friend, not a TV ad.",
       "- Captions: Warm cream 3-word captions on soft dark-espresso backdrop with terracotta highlights.",
@@ -222,7 +222,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.45, medianShot: 1.9, textOnScreen: 0.5 },
     instructions: [
       "# Lines of Light — Video Style Instructions",
-      "- Base Theme: Built-in `lines-of-light` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `lines-of-light` theme in Beyond Your Desks.",
       "- Look & Feel: Moody cinematic dark grade with glowing light-streak dividers and soft prism leaks.",
       "- Pacing: Dramatic ~1.9s cadence with rhythmic emphasis beats on key plot turns.",
       "- Captions: Crisp white text with soft violet glow accents on focal words.",
@@ -240,7 +240,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.35, medianShot: 2.5, textOnScreen: 0.5 },
     instructions: [
       "# Historical — Video Style Instructions",
-      "- Base Theme: Built-in `historical` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `historical` theme in Beyond Your Desks.",
       "- Look & Feel: Warm archival parchment tones, subtle film grain, documentary chapter cards.",
       "- Pacing: Measured ~2.5s essay rhythm with slow Ken Burns zooms on supporting visuals.",
       "- Captions: Classic serif captions (3–4 words) on deep sepia/charcoal bar.",
@@ -258,7 +258,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.5, medianShot: 1.7, textOnScreen: 0.55 },
     instructions: [
       "# Horror — Video Style Instructions",
-      "- Base Theme: Built-in `horror` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `horror` theme in Beyond Your Desks.",
       "- Look & Feel: Cold high-contrast shadows, suspenseful framing, stark crimson warning accents.",
       "- Pacing: Tight ~1.7s thriller cuts with deliberate half-second beats before major reveals.",
       "- Captions: Stark 2-word uppercase white captions with crimson red emphasis words.",
@@ -276,7 +276,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.55, medianShot: 1.6, textOnScreen: 0.6 },
     instructions: [
       "# Grunge — Video Style Instructions",
-      "- Base Theme: Built-in `grunge` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `grunge` theme in Beyond Your Desks.",
       "- Look & Feel: Tactile paper grain, raw distressed overlays, rugged unpolished creator energy.",
       "- Pacing: Snappy ~1.6s handheld cadence with gritty transition texture.",
       "- Captions: Heavy uppercase distressed-feel captions with burnt-orange highlight pops.",
@@ -294,7 +294,7 @@ const SABRINA_VIDEO_THEMES = [
     pace: { cutsPerSecond: 0.45, medianShot: 2.0, textOnScreen: 0.55 },
     instructions: [
       "# Psychedelic — Video Style Instructions",
-      "- Base Theme: Built-in `psychedelic` theme in blotato/contentskills.",
+      "- Base Theme: Built-in `psychedelic` theme in Beyond Your Desks.",
       "- Look & Feel: UV blacklight poster aesthetic with deep navy canvas, neon cyan rimmed Poppins lettering, and magenta glow.",
       "- Pacing: Smooth ~2.0s subtle floating motion with highlighter-yellow emphasis words.",
       "- Captions: Crisp white/cyan Poppins Bold captions against deep navy contrast.",
@@ -440,7 +440,6 @@ function detectContentskills(rootDir) {
     if (hasSkill) {
       const toolsReady = fs.existsSync(path.join(dir, ".tools"));
       const themesDir = path.join(dir, "docs", "readme", "themes");
-      const iconPath = path.join(dir, ".claude-plugin", "icon.png");
       const dashNote = safeJsonRead(path.join(dir, ".cache", "dashboard.json"));
       const dashPort = Number(dashNote?.port) || 4600;
       return {
@@ -448,7 +447,6 @@ function detectContentskills(rootDir) {
         toolsReady,
         dir,
         themesDir: fs.existsSync(themesDir) ? themesDir : null,
-        iconPath: fs.existsSync(iconPath) ? iconPath : null,
         dashboardPort: dashPort,
         dashboardUrl: `http://localhost:${dashPort}/dashboard/`
       };
@@ -459,7 +457,6 @@ function detectContentskills(rootDir) {
     toolsReady: false,
     dir: null,
     themesDir: null,
-    iconPath: null,
     dashboardPort: 4600,
     dashboardUrl: "http://localhost:4600/dashboard/"
   };
@@ -843,7 +840,7 @@ function scanStudioData(rootDir) {
           fonts: { display: lk.head || "Inter", text: lk.body || "Inter" },
           captions: { font: lk.head || "Inter", weight: 700, size: 6.2, case: "none", color: lk.ink || "#FFFFFF", words: 3, bg: lk.surface || "#120c2e" },
           pace: { cutsPerSecond: 0.45, medianShot: 2.0, textOnScreen: 0.5 },
-          instructions: `# ${tj.title || humanizeSlug(tid)} — Video Style Instructions\n- Base Theme: Built-in \`${tid}\` theme in blotato/contentskills.\n- Summary: ${tj.summary || "Built-in ContentSkills video theme."}`
+          instructions: `# ${tj.title || humanizeSlug(tid)} — Video Style Instructions\n- Base Theme: Built-in \`${tid}\` theme in Beyond Your Desks.\n- Summary: ${tj.summary || "Built-in ContentSkills video theme."}`
         });
       }
     }
@@ -1153,7 +1150,6 @@ async function ensureContentskillsServer() {
 function runServer(rootDir, port, stateFile) {
   const cs = detectContentskills(rootDir);
   const csThemesDir = cs.themesDir || path.join(os.homedir(), "contentskills", "docs", "readme", "themes");
-  const blotatoIconPath = cs.iconPath || path.join(os.homedir(), "contentskills", ".claude-plugin", "icon.png");
 
   const server = http.createServer(async (req, res) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
@@ -1172,7 +1168,7 @@ function runServer(rootDir, port, stateFile) {
     }
     // A link to the page itself may come from anywhere (a chat, the video dashboard). Workspace data, files and
     // anything that changes or starts something are for Studio's own pages only.
-    const open = req.method === "GET" && (["/", "/index.html", "/__health", "/_blotato-icon.png"].includes(reqPath) || reqPath.startsWith("/_cs-themes/"));
+    const open = req.method === "GET" && (["/", "/index.html", "/__health"].includes(reqPath) || reqPath.startsWith("/_cs-themes/"));
     if (!["GET", "HEAD", "POST"].includes(req.method) || (!open && !sameOrigin(req, port))) {
       res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" }).end("Forbidden");
       return;
@@ -1184,16 +1180,12 @@ function runServer(rootDir, port, stateFile) {
       return;
     }
 
-    if (reqPath === "/_blotato-icon.png") {
-      return serveFile(req, res, blotatoIconPath);
-    }
-
     if (reqPath === "/open-video-editor" && req.method === "GET") {
       const started = await ensureContentskillsServer();
       if (!started.ok) {
         res.writeHead(503, { "Content-Type": "text/html; charset=utf-8" });
         const nextStep = started.missing
-          ? `<p>Ask your AI agent to run <code>setup https://github.com/blotato/contentskills</code> once, then click again.</p>`
+          ? `<p>Ask your AI agent to run <code>setup https://github.com/santemusic/Beyondyourdecks_Contentskill</code> once, then click again.</p>`
           : `<p>ContentSkills is installed in this folder — ask your AI agent to type <code>open my dashboard</code> (or run <code>npm run link</code>), then refresh this tab.</p>`;
         res.end(`<!doctype html><html><body style="background:#0c0820;color:#efeaff;font-family:-apple-system,sans-serif;padding:40px;max-width:560px;margin:auto"><h2>Video Editor Not Running Yet</h2><p style="color:#a39cd6;line-height:1.6">${started.error}</p>${nextStep}</body></html>`);
         return;

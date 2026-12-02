@@ -79,7 +79,7 @@ Without a reference Claude uses the default theme.
 
 ## Writing and posting skills
 
-These skills (formerly in `blotato-skills`) are in `skills/`:
+These writing and publishing skills are in `skills/`:
 
 | Skill | Say something like |
 | --- | --- |
@@ -89,7 +89,7 @@ These skills (formerly in `blotato-skills`) are in `skills/`:
 | post-grader | "Is this post any good?" Scores a draft and lists the top 3 fixes. |
 | viral-hooks | "Give me a hook for X." 100 proven hook frameworks. |
 | repurpose | "Turn this blog post into a week of content." |
-| post-scheduler | "Schedule this to LinkedIn." Posts through Blotato. |
+| post-scheduler | "Schedule this to LinkedIn." Posts through the publishing service. |
 | generate | AI-generated clips through kie.ai (a paid service). For videos made free on your computer, just ask for a video. |
 
 ## What's inside

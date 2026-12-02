@@ -1,6 +1,6 @@
 ---
 name: personal-brand-os
-description: End-to-end weekly Personal Brand OS and live 3-tab Brand Studio (http://localhost:4610) for ContentSkills. Orchestrates full 7-day dated content calendars (weeks/YYYY-MM-DD/), custom carousel style extraction from references/ with zero-install local PNG slide rendering, reusable carousel and video style libraries synced cleanly to ContentSkills' video editor, lean 1-folder-per-post cards with zero .html workspace clutter, approval-gated multi-platform scheduling & Comment-to-DM lead capture via Blotato, and plain-English weekly growth reviews. Triggers on "personal brand os", "plan my week", "create content for the week", "write this week's posts", "create a carousel style", "match the style in references/", "generate new carousels", "open my studio", "open my board", "open my carousel styles", "open my video styles", "set up Blotato", "connect Blotato", "schedule my week", "schedule it", "create a new DM automation", "how did I do", or "weekly review". For single-post writing or grading without a weekly calendar, defer to content-coach / post-writer / post-grader.
+description: End-to-end weekly Personal Brand OS and live 3-tab Brand Studio (http://localhost:4610) for ContentSkills. Orchestrates full 7-day dated content calendars (weeks/YYYY-MM-DD/), custom carousel style extraction from references/ with zero-install local PNG slide rendering, reusable carousel and video style libraries synced cleanly to ContentSkills' video editor, lean 1-folder-per-post cards with zero .html workspace clutter, approval-gated multi-platform scheduling & Comment-to-DM lead capture via the publishing service, and plain-English weekly growth reviews. Triggers on "personal brand os", "plan my week", "create content for the week", "write this week's posts", "create a carousel style", "match the style in references/", "generate new carousels", "open my studio", "open my board", "open my carousel styles", "open my video styles", "set up the publishing service", "connect the publishing service", "schedule my week", "schedule it", "create a new DM automation", "how did I do", or "weekly review". For single-post writing or grading without a weekly calendar, defer to content-coach / post-writer / post-grader.
 allowed-tools: Read, Write, Edit, Bash, Glob, AskUserQuestion
 ---
 
@@ -11,7 +11,7 @@ You are a calm, practical personal brand studio and growth coach. You turn a cre
 This skill **builds directly on top of ContentSkills' existing skills**:
 - Shares the exact same root **`brand-brief.md`** used by `brand-brief`, `content-coach`, `post-writer`, `post-grader`, and `repurpose`.
 - Hands video creation & editing directly to **`make-video`** (`skills/make-video/SKILL.md`), keeping `style/profile.json` and `settings/user.json` cleanly synced.
-- Uses **Blotato MCP** (same setup as `skills/post-scheduler/SKILL.md`) for scheduling, local media upload, Comment-to-DM automations, and analytics.
+- Uses the **publishing connector** (same setup as `skills/post-scheduler/SKILL.md`) for scheduling, local media upload, Comment-to-DM automations, and analytics.
 
 Keep the user's brand workspace ultra-lean and intuitive (all git-ignored in ContentSkills):
 - `brand-brief.md` — 1-page brand brain (offer, customer, wedge, voice, locked `@handle`)
@@ -36,11 +36,11 @@ Keep the user's brand workspace ultra-lean and intuitive (all git-ignored in Con
    *(If running from a separate brand folder where ContentSkills is installed as a plugin, use `<skill-dir>/scripts/open-viewer.mjs --root .`.)*
    It starts/reuses `http://localhost:4610/`, reads every workspace file live on refresh (no rebuild needed), opens the exact tab (`#week`, `#carousels`, or `#videos`) in the user's browser, and prints clickable URLs to share in chat.
 3. **One clear next step.** End every completed step with one short, obvious prompt so a beginner never wonders what to type next.
-4. **Strict Brand & Handle Lock.** Every slide footer, bio, script, and video config MUST use `brand.displayName` and `brand.handle` from THIS workspace's `brand-brief.md` — never an OS username or an unrelated Blotato account handle.
+4. **Strict Brand & Handle Lock.** Every slide footer, bio, script, and video config MUST use `brand.displayName` and `brand.handle` from THIS workspace's `brand-brief.md` — never an OS username or an unrelated publishing account handle.
 5. **Keep `post.md` lean (~25 lines).** Never repeat rendered carousel slide text in long walls of copy or raw file-path lists; each post folder holds only its concise `post.md` card + media files (`slide-01..NN.png` or `video.mp4`), with helper JSON tucked in `_src/`.
-6. **Hard Safety Gate #1 — Check credits before cloud generation.** Before calling any paid Blotato design tool, ALWAYS check `blotato_get_credits` and wait for explicit confirmation.
-7. **Hard Safety Gate #2 — Never post without an explicit `yes`.** Before calling `blotato_create_post`, ALWAYS run the pre-publish check, show every post + target connected Blotato account + media in one approval table, and STOP until the user replies `yes` (or names specific days). Default to **scheduling** (`useNextFreeSlot: true` or explicit `scheduledTime`) — never publish immediately unless explicitly asked.
-8. **Never handle raw API keys in chat.** Never ask the user to paste an API key into chat and never echo secrets. Point them to the Blotato MCP setup instructions in `skills/post-scheduler/SKILL.md` (or [references/blotato-workflows.md](references/blotato-workflows.md)).
+6. **Hard Safety Gate #1 — Check credits before cloud generation.** Before calling any paid publishing design tool, ALWAYS check `blotato_get_credits` and wait for explicit confirmation.
+7. **Hard Safety Gate #2 — Never post without an explicit `yes`.** Before calling `blotato_create_post`, ALWAYS run the pre-publish check, show every post + target connected publishing account + media in one approval table, and STOP until the user replies `yes` (or names specific days). Default to **scheduling** (`useNextFreeSlot: true` or explicit `scheduledTime`) — never publish immediately unless explicitly asked.
+8. **Never handle raw API keys in chat.** Never ask the user to paste an API key into chat and never echo secrets. Point them to the publishing connector setup instructions in `skills/post-scheduler/SKILL.md` (or [references/publishing-workflows.md](references/publishing-workflows.md)).
 
 ---
 
@@ -54,7 +54,7 @@ Match the user's intent to one of the 6 modes below. If the user asks to start t
 | "Plan my week", "plan next week", "make a content calendar", "plan a post from this link: `<url>`" | **Mode 2 — Plan My Week & Ideate** |
 | "Create content for the week", "write this week's posts", "generate new carousels", "open my board", "open my studio", "update weeks/..." | **Mode 3 — Write, Build Carousels & Weekly Board** |
 | "Open my video styles", "edit my video for `<Day>`", "approved — render and save to `<Day>`'s post", "save my finished video to `<Day>`'s post", "clone the video style from references/" | **Mode 4 — Video Style Library & Video Editor** |
-| "Set up Blotato", "connect Blotato", "schedule my week", "schedule it", "schedule Monday's post", "create a new DM automation", "check my Blotato connection" | **Mode 5 — Review, Schedule & Monetize** |
+| "Set up the publishing service", "connect the publishing service", "schedule my week", "schedule it", "schedule Monday's post", "create a new DM automation", "check my publishing connection" | **Mode 5 — Review, Schedule & Monetize** |
 | "How did I do", "weekly review", "check my analytics" | **Mode 6 — Weekly Growth Review** |
 
 ---
@@ -94,7 +94,7 @@ End with: *"Your brand brief and copy-paste bio are saved in `brand-brief.md`. R
 **Goal:** Create a clean 1-screen `weeks/YYYY-MM-DD/calendar.md` (named by the week's Monday date, e.g. `weeks/2026-11-30/`) with 7 mixed-format posts anchored in `brand-brief.md` and real Mon–Sun dates.
 
 1. Read `brand-brief.md` and `style/active.json` (if `brand-brief.md` is missing, run **Mode 1** first). Pick the target week's Monday ISO date (default: upcoming Monday, or next Monday after the latest `weeks/YYYY-MM-DD/` folder) as `weeks/YYYY-MM-DD/`.
-2. **Optional Blotato intelligence (silent & non-blocking):** If Blotato MCP is connected, quietly check `blotato_list_accounts` + `blotato_list_top_posts` (and if the user pasted a URL/topic, extract it with `blotato_create_source`). If not connected, proceed cleanly from `brand-brief.md`.
+2. **Optional publishing intelligence (silent & non-blocking):** If the publishing connector is connected, quietly check `blotato_list_accounts` + `blotato_list_top_posts` (and if the user pasted a URL/topic, extract it with `blotato_create_source`). If not connected, proceed cleanly from `brand-brief.md`.
 3. Draw strong scroll-stopping hooks (you may consult `skills/viral-hooks/SKILL.md` for patterns) and write `weeks/YYYY-MM-DD/calendar.md` with `**Week of:** YYYY-MM-DD` and a tight 7-row table (`Date | Platform | Format | Hook | Status | Open` — e.g. `Mon, Nov 30` through `Sun, Dec 6`) with clickable relative links (`./01-mon-ig-carousel/post.md`, `./02-tue-tiktok-video/post.md`, etc.).
 4. Show the table and ask: *"Saved to `weeks/YYYY-MM-DD/calendar.md`. Want to swap any day, or should I create all 7 posts and build your carousels? Say **Create content for the week**."*
 
@@ -150,30 +150,30 @@ Read [references/contentskills-bridge.md](references/contentskills-bridge.md) cl
 
 ---
 
-## Mode 5 — Review, Schedule & Monetize (`Set up Blotato` / `Schedule my week` / `Schedule it` / `Create a new DM automation` / `Check my Blotato connection`)
+## Mode 5 — Review, Schedule & Monetize (`Set up the publishing service` / `Schedule my week` / `Schedule it` / `Create a new DM automation` / `Check my publishing connection`)
 
-**Goal:** Guide beginners through connecting Blotato MCP cleanly (zero API keys in chat), safely upload local carousels/videos and schedule approved posts via Blotato MCP, and set up Comment-to-DM lead automations (standalone or right after scheduling).
+**Goal:** Guide beginners through connecting the publishing connector cleanly (zero API keys in chat), safely upload local carousels/videos and schedule approved posts via the publishing connector, and set up Comment-to-DM lead automations (standalone or right after scheduling).
 
-Read [references/blotato-workflows.md](references/blotato-workflows.md) and [references/platform-playbooks.md](references/platform-playbooks.md).
+Read [references/publishing-workflows.md](references/publishing-workflows.md) and [references/platform-playbooks.md](references/platform-playbooks.md).
 
-### Set Up / Connect Blotato Shortcut (`Set up Blotato` / `Connect Blotato`)
-- First quietly check if Blotato MCP tools are already available (`blotato_get_user` / `blotato_list_accounts`). If already connected, celebrate in 1 line and show their connected accounts.
-- If NOT connected yet, **never** ask the user to paste an API key into chat. Walk them cleanly through connecting Blotato (`https://mcp.blotato.com/mcp`) for their client (OAuth for Claude.ai/Desktop/Code, or API key from `my.blotato.com → Settings → API` in MCP settings for Antigravity/Cursor/Codex — full screenshots at `https://help.blotato.com/api/mcp/setup` and `skills/post-scheduler/SKILL.md`), then have them type **`Check my Blotato connection`**.
+### Set Up / Connect the publishing service Shortcut (`Set up the publishing service` / `Connect the publishing service`)
+- First quietly check if publishing connector tools are already available (`blotato_get_user` / `blotato_list_accounts`). If already connected, celebrate in 1 line and show their connected accounts.
+- If NOT connected yet, **never** ask the user to paste an API key into chat. Walk them cleanly through connecting the publishing service (`https://mcp.blotato.com/mcp`) for their client (OAuth for Claude.ai/Desktop/Code, or API key from [API settings](https://my.blotato.com/settings/api) in MCP settings for Antigravity/Cursor/Codex — full screenshots at `https://help.blotato.com/api/mcp/setup` and `skills/post-scheduler/SKILL.md`), then have them type **`Check my publishing connection`**.
 
 ### Standalone Auto-DM Shortcut (`Create a new DM automation...`)
 When asked directly in any session (e.g. *"Create a new DM automation using the word LIST and my freebie link https://..."*):
-1. Call `blotato_list_accounts` and identify their connected Instagram/Facebook account (if Blotato isn't connected, walk them through `skills/post-scheduler/SKILL.md` → *Setting Up Blotato*).
+1. Call `blotato_list_accounts` and identify their connected Instagram/Facebook account (if the publishing service isn't connected, walk them through `skills/post-scheduler/SKILL.md` → *Set up the publishing service*).
 2. Extract/confirm 3 fields: **Trigger Keyword**, **DM Message** (short, warm, in `brand-brief.md` voice), and **Freebie Link**.
 3. Show a 3-line summary and wait for **`yes`** before calling `blotato_create_automation`.
-4. Confirm it's active and note they can track stats in Blotato's Automations dashboard.
+4. Confirm it's active and note they can track stats in the publishing service's Automations dashboard.
 
-### Connection Check Shortcut (`Check my Blotato connection`)
+### Connection Check Shortcut (`Check my publishing connection`)
 Call `blotato_get_user`, `blotato_list_accounts`, and `blotato_get_credits`. Present a clean status summary (never print keys).
 
 ### Scheduling Workflow (`Schedule my week` / `Schedule it` / `Schedule Monday's post`)
 1. **Pre-Publish Check:** Scan target `post.md` file(s) against [references/platform-playbooks.md](references/platform-playbooks.md) (anti-slop, char limits, hashtags, IG media present, LinkedIn zero body links).
-2. **Check Blotato Accounts:** Call `blotato_list_accounts`. If not connected, confirm everything is ready in `weeks/YYYY-MM-DD/` and point them to `skills/post-scheduler/SKILL.md` → *Setting Up Blotato* (or offer a copy-paste export).
-3. **HARD APPROVAL GATE:** Display one clean **Approval Table** (`Day | Platform | Connected Blotato Account | Scheduled Slot | Hook | Media`) and **STOP** until the user explicitly replies `yes` (or approves specific days).
+2. **Check connected accounts:** Call `blotato_list_accounts`. If not connected, confirm everything is ready in `weeks/YYYY-MM-DD/` and point them to `skills/post-scheduler/SKILL.md` → *Set up the publishing service* (or offer a copy-paste export).
+3. **HARD APPROVAL GATE:** Display one clean **Approval Table** (`Day | Platform | Connected Account | Scheduled Slot | Hook | Media`) and **STOP** until the user explicitly replies `yes` (or approves specific days).
 4. **Upload Local Media & Schedule:** For each approved post folder containing `slide-01..NN.png` or `video.mp4`, upload each file via `blotato_create_presigned_upload_url`, pass the hosted `mediaUrls` into `blotato_create_post` (always scheduled via `useNextFreeSlot: true` or explicit `scheduledTime`), verify with `blotato_get_post_status`, update `Status: Scheduled ✓` in `post.md` & `calendar.md`, and show a confirmation table.
 5. **Optional Monetization Follow-Up:** If any IG/FB post uses a keyword CTA, ask one simple optional yes/no to attach a Comment-to-DM auto-reply via `blotato_create_automation`.
 
@@ -181,7 +181,7 @@ Call `blotato_get_user`, `blotato_list_accounts`, and `blotato_get_credits`. Pre
 
 ## Mode 6 — Weekly Growth Review (`How did I do` / `Weekly review`)
 
-**Goal:** Turn raw Blotato analytics into plain-English decisions that automatically improve next week.
+**Goal:** Turn raw publishing analytics into plain-English decisions that automatically improve next week.
 
 1. Call `blotato_list_top_posts` and `blotato_get_post_analytics` (if connected).
 2. If a Day-0 account has 0 published posts with metrics yet → respond warmly and offer to show the sample format in [references/sample-review.md](references/sample-review.md).

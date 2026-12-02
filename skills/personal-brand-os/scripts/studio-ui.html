@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ContentSkills · Brand Studio</title>
+<title>Beyond Your Desks · Brand Studio</title>
 <style>
   * { box-sizing: border-box; }
   :root {
@@ -53,15 +53,6 @@
     flex-wrap: wrap;
   }
   .brand-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .blotato-logo {
-    width: 36px; height: 36px; border-radius: 10px; object-fit: cover;
-    background: #1d1448; border: 1.5px solid var(--border);
-    box-shadow: 0 0 14px rgba(125, 140, 255, 0.28);
-    flex-shrink: 0; display: block;
-  }
-  .brand-divider {
-    width: 1px; height: 24px; background: var(--border); flex-shrink: 0;
-  }
   .avatar {
     width: 30px; height: 30px; border-radius: 999px; object-fit: cover;
     border: 2px solid var(--accent); background: var(--panel-2);
@@ -257,8 +248,7 @@
   /* Narrow Side-View (< 760px): compact single-column app, capped preview, zero blow-up */
   @media (max-width: 759px) {
     header { padding: 9px 12px; gap: 8px; }
-    .brand-sub, .brand-divider, #headAvatar, .tab-count, #weekStats { display: none; }
-    .blotato-logo { width: 30px; height: 30px; border-radius: 8px; }
+    .brand-sub, #headAvatar, .tab-count, #weekStats { display: none; }
     .tabs { order: 3; width: 100%; justify-content: space-between; }
     .tab-btn { flex: 1; justify-content: center; padding: 7px 8px; font-size: 12px; }
     .subbar { padding: 8px 12px; }
@@ -410,11 +400,9 @@
 <body>
   <header>
     <div class="brand-head">
-      <img class="blotato-logo" src="/_blotato-icon.png" alt="Blotato" />
-      <span class="brand-divider" aria-hidden="true"></span>
       <div id="headAvatar"></div>
       <div style="min-width:0">
-        <div class="brand-eyebrow">ContentSkills · Brand Studio</div>
+        <div class="brand-eyebrow">Beyond Your Desks · Brand Studio</div>
         <div class="brand-title" id="headTitle">Personal Brand OS</div>
         <div class="brand-sub" id="headSub">Loading studio…</div>
       </div>
@@ -807,7 +795,7 @@
         + (p.script ? '<div><div class="sec-head"><span class="sec-title">Spoken Script</span><button class="btn sm" ' + act("copyScript") + '>Copy</button></div><div class="copy-box">' + esc(p.script) + '</div></div>' : '')
         + '<div><div class="sec-head"><span class="sec-title">' + (p.platform === 'LinkedIn' || p.platform === 'X' ? 'Post Copy' : 'Caption & Hashtags') + '</span><button class="btn sm" ' + act("copyCaption") + '>Copy</button></div><div class="copy-box">' + esc(p.caption) + '</div></div>'
         + '<div class="action-stack">'
-        + '<button class="btn primary" ' + act("copyScheduleOne") + '>Schedule ' + esc(dayDisp) + ' to Blotato</button>'
+        + '<button class="btn primary" ' + act("copyScheduleOne") + '>Schedule ' + esc(dayDisp) + '</button>'
         + '<button class="btn" ' + act("copyTweak") + '>Copy Tweak Prompt</button>'
         + '</div>';
     }
@@ -934,7 +922,7 @@
       const editorBtn = cs.installed
         ? '<a class="btn primary" href="/open-video-editor?theme=' + encodeURIComponent(activeBase) + '" target="_blank" rel="noopener">Open Live Video Editor (' + esc(activeSt?.label || 'Editor') + ') ↗</a>'
           + '<a class="btn" href="/open-video-editor?page=gallery" target="_blank" rel="noopener">Watch Example Reels ↗</a>'
-        : '<button class="btn primary" ' + act("copyText", "setup https://github.com/blotato/contentskills", "Copied 1-time video studio setup prompt — paste in your AI agent!") + '>Install Free Video Editor (1-Time Setup)</button>';
+        : '<button class="btn primary" ' + act("copyText", "setup https://github.com/santemusic/Beyondyourdecks_Contentskill", "Copied 1-time video studio setup prompt — paste in your AI agent!") + '>Install Free Video Editor (1-Time Setup)</button>';
 
       let html =
         '<div class="hero-banner">'
@@ -1146,7 +1134,7 @@
     window.copyScheduleOne = () => {
       const w = getCurrentWeek();
       const p = w?.posts?.[postIdx];
-      if (w && p) copyText('Schedule ' + (p.dateLabel || p.day) + "'s post (weeks/" + w.id + '/' + p.folder + ') to Blotato', 'Copied schedule prompt — paste in your AI agent!');
+      if (w && p) copyText('Schedule ' + (p.dateLabel || p.day) + "'s post (weeks/" + w.id + '/' + p.folder + ')', 'Copied schedule prompt — paste in your AI agent!');
     };
     window.copyTweak = () => {
       const w = getCurrentWeek();
@@ -1155,10 +1143,6 @@
     };
 
     document.getElementById('weekSelect').addEventListener('change', (e) => window.selectWeek(e.target.value));
-    const logo = document.querySelector('.blotato-logo');
-    const hideLogo = () => { logo.style.display = 'none'; };
-    logo.addEventListener('error', hideLogo);
-    if (logo.complete && !logo.naturalWidth) hideLogo();
 
     window.addEventListener('hashchange', () => { syncTabFromHash(); renderAll(); });
     window.addEventListener('focus', () => { loadStudio(false, true); });

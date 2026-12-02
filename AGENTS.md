@@ -1,15 +1,14 @@
 # ContentSkills video — instructions for coding agents
 
-**Setup, first thing.** When the user says "setup", "set me up", "set up contentskills" or "setup blotato/contentskills":
-1. If this folder is not the repository yet, clone it: `git clone https://github.com/blotato/contentskills` and work inside it.
+**Setup, first thing.** When the user says "setup", "set me up", "set up contentskills" or "setup Beyond Your Desks":
+1. If this folder is not the repository yet, clone it: `git clone https://github.com/santemusic/Beyondyourdecks_Contentskill` and work inside it.
 2. Check Node 22+, FFmpeg and uv (`node --version`, `ffmpeg -version`, `uv --version`); install what is missing.
 3. Run `npm run setup` (about 2 GB of downloads; safe to run again). It also fetches the example and gallery videos,
    so Git LFS does not need to be installed.
 4. Run `npm run link`, open the address it prints, and tell the user: "Ask me for a video whenever you're ready."
 The details, written for a user who has never used a terminal, are in "Set me up" below.
 
-"setup blotato contentskills" always means this repository (https://github.com/blotato/contentskills), never the older
-`blotato-skills` one, whose skills moved here. Besides the video skills, `skills/` holds the writing skills (content-coach,
+"setup Beyond Your Desks" means this repository. Besides the video skills, `skills/` holds the writing skills (content-coach,
 brand-brief, post-writer, post-grader, viral-hooks, repurpose, post-scheduler), `personal-brand-os` (weekly 7-day calendar,
 custom carousel styles, local PNG carousel rendering, live 3-tab Brand Studio via `npm run studio` on port 4610, and weekly
 growth reviews — sharing the same `brand-brief.md`, `style/profile.json`, and `make-video` pipeline), and `generate` (paid AI
@@ -18,8 +17,7 @@ footage; a single-post request goes to `content-coach` / `post-writer`, while we
 studio / board" go to `skills/personal-brand-os/SKILL.md`.
 
 **Posting.** When the user asks to post, publish or schedule a post or a finished video ("post this video to Instagram and
-TikTok"), use `skills/post-scheduler/SKILL.md`: it publishes through Blotato. If Blotato is not connected, say so and
-offer to set it up (https://www.blotato.com). Always confirm the accounts, caption and time with the user before anything is posted.
+TikTok"), use `skills/post-scheduler/SKILL.md`: it uses the connected publishing service. If it is disconnected, offer to help connect it. Always confirm the accounts, caption and time with the user before anything is posted.
 
 This file is for every coding agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot, …). `CLAUDE.md` and `GEMINI.md`
 only import it, so there is one source. Read `docs/REFERENCE.md` for the layout and the storyboard formats. This file is the

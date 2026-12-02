@@ -523,9 +523,9 @@
    "end": 31.997,
    "theme": "ui/claude",
    "props": {
-    "command": "Setup blotato/contentskills",
+    "command": "setup Beyond Your Desks",
     "file": "my-video.mov",
-    "reply": "Setting up Blotato content skills…",
+    "reply": "Setting up Beyond Your Desks…",
     "launchAt": 0.9400000000000013,
     "typeAt": 2.3599999999999994,
     "typeFor": 1.740000000000002,

@@ -17,7 +17,7 @@ A Claude skill that makes faceless video content cheaply: draft a still on a che
 
 1. A running budget ceiling. A cost ledger at `<generations>/ledger.json`, plus a session cap and a monthly cap the skill refuses to cross. Every cost quote shows what you have spent and what is left. Both spend caps are defaults. Edit them in SKILL.md.
 2. Reusable presets (`presets/`). Save a format, a character, your app watermark, and your brand look once, and every clip in the series stays consistent. Ships with `pov`, `before-after`, `problem-solution`, `story`, `listicle`, `app-watermark`, and `brand-style` to edit.
-3. A quality gate plus a Blotato hand-off. The skill checks the still before spending on animation (1080x1920 dimensions, no baked-in text, point of view holds), then writes a publish-ready clip and a `.publish.json` sidecar and hands off to Blotato for scheduling. Blotato publishes, it does not generate.
+3. A quality gate plus a publishing hand-off. The skill checks the still before spending on animation (1080x1920 dimensions, no baked-in text, point of view holds), then writes a publish-ready clip and a `.publish.json` sidecar and hands off to the publishing service for scheduling. The service handles publishing and scheduling.
 
 ## Cost, at a glance
 

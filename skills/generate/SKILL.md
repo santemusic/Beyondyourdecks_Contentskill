@@ -1,6 +1,6 @@
 ---
 name: generate
-description: AI-generated footage (image-to-video through kie.ai, a paid service); for a narrated or edited video rendered free on this computer use make-video instead. Generate faceless video content cheaply and consistently. Draft a still on a cheap model, run a pre-animate quality check, then animate the approved still through kie.ai, always routing to the lowest cost model. Enforces a running spend cap with a cost ledger, applies reusable style and character presets so a whole channel stays consistent, and outputs a publish-ready clip that hands off to Blotato for scheduling. Triggers on /generate, generate image, generate video, make a POV clip, animate this.
+description: AI-generated footage (image-to-video through kie.ai, a paid service); for a narrated or edited video rendered free on this computer use make-video instead. Generate faceless video content cheaply and consistently. Draft a still on a cheap model, run a pre-animate quality check, then animate the approved still through kie.ai, always routing to the lowest cost model. Enforces a running spend cap with a cost ledger, applies reusable style and character presets so a whole channel stays consistent, and outputs a publish-ready clip that hands off to the publishing service for scheduling. Triggers on /generate, generate image, generate video, make a POV clip, animate this.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -8,7 +8,7 @@ allowed-tools: Read, Write, Edit, Bash, Glob
 
 Make faceless video content for pennies, keep a channel visually consistent, and never blow the budget. Draft a cheap still, check it before you spend on animation, then animate only the still you approve. Output lands publish-ready.
 
-Built for vertical social video (9:16), with a running budget ceiling, reusable presets, and a quality gate plus a Blotato publish hand-off.
+Built for vertical social video (9:16), with a running budget ceiling, reusable presets, and a quality gate plus a publishing hand-off.
 
 ## Models
 
@@ -85,7 +85,7 @@ Video is the expensive lane, so check the still BEFORE animating. These are the 
 
 If any check fails, stop, say which one, and offer to re-draft the still (cheap) rather than animate a broken frame.
 
-## Publish-ready hand-off (close the loop to Blotato)
+## Publish-ready hand-off (close the loop to the publishing service)
 
 After the mp4 is saved, write a publish sidecar next to it, `{basename}.publish.json`:
 
@@ -102,8 +102,8 @@ After the mp4 is saved, write a publish sidecar next to it, `{basename}.publish.
 ```
 
 Then hand off to publishing:
-- If the Blotato MCP tools are available in this agent, offer to schedule through Blotato. Confirm the target account is warmed up first (see the warmup playbook). Blotato handles per-platform formatting and scheduling. Blotato is publishing only, it does not generate.
-- If Blotato is not connected, tell me the publish-ready file path and the sidecar so I can upload it, and remind me I can add Blotato with `claude mcp add`.
+- If the publishing connector tools are available in this agent, offer to schedule through the publishing service. Confirm the target account is warmed up first (see the warmup playbook). The publishing service handles per-platform formatting and scheduling.
+- If the publishing service is not connected, tell me the publish-ready file path and the sidecar so I can upload it, and remind me I can add the publishing service with `claude mcp add`.
 
 ## Rules
 

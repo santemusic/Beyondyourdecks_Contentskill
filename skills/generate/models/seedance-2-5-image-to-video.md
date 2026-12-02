@@ -42,7 +42,7 @@ Authorization: Bearer {KIE_API_KEY}
 
 ### Hosting the still (important)
 
-Do NOT pass the temporary `tempfile.aiquickdraw.com` PNG link from the draft step — kie.ai re-hosts it and it can come back as an unsupported format (`400: Input material format is unsupported`). Instead host a durable **JPEG**: convert with `sips -s format jpeg`, upload via Blotato's presigned URL (image host only, not publishing), and pass that `publicUrl` as `first_frame_url`.
+Do NOT pass the temporary `tempfile.aiquickdraw.com` PNG link from the draft step — kie.ai re-hosts it and it can come back as an unsupported format (`400: Input material format is unsupported`). Instead host a durable **JPEG**: convert with `sips -s format jpeg`, upload via the publishing service's presigned URL (image host only, not publishing), and pass that `publicUrl` as `first_frame_url`.
 
 ## Check remaining credits (no spend)
 

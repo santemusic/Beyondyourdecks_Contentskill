@@ -7,7 +7,7 @@ This reference governs how `personal-brand-os` stores a brand's visual identity 
 ## 1. Handle & Brand Identity Lock (Critical Rule)
 
 Every asset created inside a brand workspace **MUST** use `brand.displayName` and `brand.handle` from THIS workspace's `brand-brief.md`.
-- **Never** pull a personal OS username, git user, or unrelated Blotato account handle into slide footers, bios, or video settings.
+- **Never** pull a personal OS username, git user, or unrelated publishing account handle into slide footers, bios, or video settings.
 - Store reusable brand visual assets (avatar, logo, spot illustrations) inside **`style/assets/`** — never buried inside a single week's post folder.
 
 ---

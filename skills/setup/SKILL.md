@@ -1,19 +1,19 @@
 ---
 name: setup
-description: Set up ContentSkills by Blotato on this computer. Triggers on "setup blotato contentskills", "setup blotato/contentskills", "set up contentskills", "install contentskills", "set me up" (when the user means Blotato's ContentSkills). The repository is https://github.com/blotato/contentskills, not blotato-skills.
+description: Set up Beyond Your Desks on this computer. Triggers on "setup Beyond Your Desks", "set up contentskills", "install contentskills", or "set me up" when the user means this repository.
 allowed-tools: Bash, Read, Write, Glob
 ---
 
 # Set up ContentSkills
 
-ContentSkills by Blotato is one repository: **https://github.com/blotato/contentskills**. It holds the video pipeline
+Beyond Your Desks is maintained at: **https://github.com/santemusic/Beyondyourdecks_Contentskill**. It holds the video pipeline
 (faceless videos and talking-head edits, rendered on this computer) and the writing skills (brand brief, post writer,
-grader, hooks, repurpose, scheduler). The older `Blotato-Inc/blotato-skills` repository has moved here: never set that
+grader, hooks, repurpose, scheduler). The older the legacy repository repository has moved here: never set that
 one up when the user asks for ContentSkills.
 
 1. Find the folder. If the current folder is the repository (it has `AGENTS.md` and `pipeline/setup.mjs`), use it.
    Otherwise look for `~/contentskills`; if it is not there, clone it:
-   `git clone https://github.com/blotato/contentskills ~/contentskills`
+   `git clone https://github.com/santemusic/Beyondyourdecks_Contentskill ~/contentskills`
 2. Check the three tools and install what is missing (ask before installing): `node --version` (22 or newer),
    `ffmpeg -version`, `uv --version`.
 3. In the folder, run `npm run setup`. It downloads the voice and video tools (about 1.5 GB) into `.tools/` and is safe

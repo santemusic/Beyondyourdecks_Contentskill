@@ -38,7 +38,7 @@ POST https://api.kie.ai/api/v1/jobs/createTask  ·  Auth: `Authorization: Bearer
 
 ## Hosting the still
 
-Do NOT pass the temporary kie draft PNG link (it gets re-hosted and can return unsupported). Convert to JPEG (`sips -s format jpeg`) and host durably (Blotato presigned upload — hosting only, not publishing); pass that public URL as `image_url`.
+Do NOT pass the temporary kie draft PNG link (it gets re-hosted and can return unsupported). Convert to JPEG (`sips -s format jpeg`) and host durably (publishing presigned upload — hosting only, not publishing); pass that public URL as `image_url`.
 
 ## Response handling
 

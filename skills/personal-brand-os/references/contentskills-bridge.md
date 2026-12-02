@@ -74,7 +74,7 @@ Read `skills/make-video/SKILL.md` and run the matching path:
   ```bash
   node skills/personal-brand-os/scripts/open-viewer.mjs --root . --tab week
   ```
-- Prompt the user: *"Your edited video is live on your Weekly Board (`http://localhost:4610/`). Ready to schedule it with Blotato? Say **Schedule it**."*
+- Prompt the user: *"Your edited video is live on your Weekly Board (`http://localhost:4610/`). Ready to schedule it with the publishing service? Say **Schedule it**."*
 
 ---
 
@@ -83,8 +83,8 @@ Read `skills/make-video/SKILL.md` and run the matching path:
 Never crash or hide the one-time setup time. Tell the user clearly:
 
 > **Ready to edit your video with ContentSkills' 13 themes & 100+ graphic effects?**
-> Local video editing uses Blotato's free open-source video studio (**`blotato/contentskills`**) — it runs locally on your computer with zero rendering credits.
+> Local video editing uses the free, open-source Beyond Your Desks video studio — it runs locally on your computer with zero rendering credits.
 >
 > First-time setup is a **one-time ~1.5 GB download** (takes ~5–10 minutes once, then fast forever).
 >
-> Want me to set it up now? Reply **yes** (or type `setup https://github.com/blotato/contentskills`).
+> Want me to set it up now? Reply **yes** (or type `setup https://github.com/santemusic/Beyondyourdecks_Contentskill`).

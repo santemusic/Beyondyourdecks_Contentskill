@@ -1,6 +1,6 @@
-# Blotato MCP Workflows & Tool Reference
+# publishing connector Workflows & Tool Reference
 
-This reference maps every Blotato-powered step in `personal-brand-os` to the hosted Blotato MCP tools (`https://mcp.blotato.com/mcp`).
+This reference maps every publishing step in `personal-brand-os` to the hosted publishing connector tools (`https://mcp.blotato.com/mcp`).
 
 > **Beginner Rule:** Keep tool names (`blotato_*`) behind the scenes. Always report results to the user in plain, friendly language — never dump raw JSON or expose API keys.
 
@@ -8,18 +8,18 @@ This reference maps every Blotato-powered step in `personal-brand-os` to the hos
 
 ## 1. Graceful Connection Check & Multi-Agent Setup Guide
 
-Before any Blotato step, check whether Blotato MCP tools are available (start with `blotato_get_user` or `blotato_list_accounts`).
+Before any publishing step, check whether publishing connector tools are available (start with `blotato_get_user` or `blotato_list_accounts`).
 
-### If Blotato MCP IS NOT connected
+### If the publishing connector IS NOT connected
 Never show a scary error or stack trace, and **never ask the user to paste an API key into chat**. Deliver the local work first (`calendar.md`, `post.md`, rendered slides/video), then guide them through the one-time connection matching their agent (full step-by-step instructions also live in `skills/post-scheduler/SKILL.md`):
 
 - **Claude.ai / Claude Desktop / Claude Cowork (OAuth):** Customize → Connectors → `+` → Add custom connector → `https://mcp.blotato.com/mcp` → Connect.
-- **Claude Code (Terminal):** `claude mcp add --transport http Blotato https://mcp.blotato.com/mcp`, then `/mcp` → `Blotato > Authenticate`.
-- **Antigravity, Cursor, Codex, Gemini CLI & API-key clients:** Grab your API key from **my.blotato.com → Settings → API** (include any trailing `=`), add it in your client's MCP settings (`https://help.blotato.com/api/mcp/setup`), and restart if prompted.
+- **Claude Code (Terminal):** `claude mcp add --transport http blotato https://mcp.blotato.com/mcp`, then `/mcp` → `blotato > Authenticate`.
+- **Antigravity, Cursor, Codex, Gemini CLI & API-key clients:** Grab your API key from [API settings](https://my.blotato.com/settings/api) (include any trailing `=`), add it in your client's MCP settings (`https://help.blotato.com/api/mcp/setup`), and restart if prompted.
 
-Then come back and type **`Check my Blotato connection`**.
+Then come back and type **`Check my publishing connection`**.
 
-### If user types `Check my Blotato connection`
+### If user types `Check my publishing connection`
 Call:
 1. `blotato_get_user` — confirm account active
 2. `blotato_list_accounts` — list connected platforms & account names
@@ -47,7 +47,7 @@ When the user pastes a link or asks to research a topic:
 
 ## 3. Credit-Gated Visual Templates (Mode 3)
 
-**HARD SAFETY RULE:** Never spend Blotato AI credits without checking the balance and getting user confirmation first.
+**HARD SAFETY RULE:** Never spend publishing service AI credits without checking the balance and getting user confirmation first.
 
 1. Call `blotato_get_credits`.
 2. Report remaining credits clearly in chat and ask: *"You have **X credits** available. Want me to generate the carousel/visual for [Day]?"*
@@ -71,7 +71,7 @@ When scheduling assets built locally in each post folder (`weeks/YYYY-MM-DD/<day
 
 ## 5. Approval-Gated Multi-Platform Scheduling (Mode 5)
 
-**HARD SAFETY RULE:** Always show the complete approval table — **explicitly naming the connected Blotato account handle** so you never post a brand's content to the wrong account — and wait for explicit `yes` before calling `blotato_create_post`. Always schedule; never post immediately unless explicitly asked.
+**HARD SAFETY RULE:** Always show the complete approval table — **explicitly naming the connected publishing account handle** so you never post a brand's content to the wrong account — and wait for explicit `yes` before calling `blotato_create_post`. Always schedule; never post immediately unless explicitly asked.
 
 1. Call `blotato_list_accounts` to map each platform to its exact `accountId` (and subaccount `pageId` for Facebook or `boardId` via `blotato_list_pinterest_boards` for Pinterest).
 2. For each approved post, call `blotato_create_post`:

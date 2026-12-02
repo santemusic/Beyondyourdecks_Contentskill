@@ -1,9 +1,9 @@
-# ContentSkills
+# Beyond Your Desks
 
 Complete set of AI agent skills for content creation, including AI video editor, writing scripts, storyboard,
 scheduling to social media, and setting up DM automations to drive sales.
 
-## Beyond2Dex preview
+## Beyond Your Desks preview
 
 | Club set | White jersey set | Green cap set |
 | --- | --- | --- |
@@ -11,17 +11,17 @@ scheduling to social media, and setting up DM automations to drive sales.
 
 ## Install
 
-ContentSkills works with any AI agent - Claude Code, ChatGPT Codex, Grokbot, Hermes, Cursor, OpenClaw, Gemini CLI,
+Beyond Your Desks works with any AI agent - Claude Code, ChatGPT Codex, Grokbot, Hermes, Cursor, OpenClaw, Gemini CLI,
 GitHub Copilot and more.
 
 To install it, just tell your AI agent:
 
 ```text
-setup https://github.com/blotato/contentskills
+setup https://github.com/santemusic/Beyondyourdecks_Contentskill
 ```
 
-As a Claude Code plugin: `/plugin marketplace add blotato/contentskills`, then
-`/plugin install contentskills --marketplace blotato/contentskills`
+As a Claude Code plugin: `/plugin marketplace add santemusic/Beyondyourdecks_Contentskill`, then
+`/plugin install contentskills@contentskills`
 
 ## How to use it
 
@@ -144,13 +144,13 @@ Browse the full catalog and live graphics on the dashboard.
 contentskills/
 ├── AGENTS.md            Instructions for every coding agent. CLAUDE.md and GEMINI.md just import it.
 ├── skills/              The agent skills, one folder each with a SKILL.md (also linked as .claude/skills)
-│   ├── setup/             "setup blotato/contentskills": checks tools, runs npm run setup, opens the dashboard
+│   ├── setup/             "setup Beyond Your Desks": checks tools, runs npm run setup, opens the dashboard
 │   ├── make-video/        The video playbook: faceless videos, talking-head edits, storyboards, re-makes
 │   ├── quality-check/     Checks a finished video and keeps fixing it until it passes
 │   ├── generate/          Optional paid AI footage through kie.ai
 │   ├── personal-brand-os/ Weekly 7-day brand system, custom carousel styles + PNG renderer, and live 3-tab Brand Studio (`npm run studio`)
 │   └── content-coach/, brand-brief/, post-writer/, post-grader/,
-│       viral-hooks/, repurpose/, post-scheduler/    Writing and posting (posting goes through Blotato)
+│       viral-hooks/, repurpose/, post-scheduler/    Writing and posting (posting uses a connected publishing service)
 ├── pipeline/            The engine (Node and Python): cut, transcribe, find faces, voice, render,
 │   │                    combine, check, patch one section, undo. Every npm run command lives here.
 │   ├── storyboard/        The storyboard page you approve before anything renders
@@ -190,6 +190,8 @@ Created on your computer, never committed:
 ```
 
 ## License
+
+Based on [the upstream ContentSkills project](https://github.com/blotato/contentskills).
 
 The code is licensed under the GNU Affero General Public License, version 3 only (`AGPL-3.0-only`); see [LICENSE](LICENSE).
 Fonts, models and other third-party files keep their own licences. The licence covers the code, not the videos you make

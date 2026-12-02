@@ -66,7 +66,7 @@ Adapt length, rhythm, hashtags, and CTAs natively for each platform:
 ### Threads / Bluesky / Facebook
 - **Threads:** Conversational, under 500 chars, 0 hashtags, ends with a question.
 - **Bluesky:** Strict **300-character limit**, 0 hashtags.
-- **Facebook:** Story-first, conversational, 0 hashtags (requires `pageId` when scheduling via Blotato).
+- **Facebook:** Story-first, conversational, 0 hashtags (requires `pageId` when scheduling via the publishing service).
 
 ---
 

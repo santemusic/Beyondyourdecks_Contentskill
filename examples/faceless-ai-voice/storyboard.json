@@ -514,7 +514,7 @@
   },
   {
    "id": "type",
-   "narration": "and type: setup blotato contentskills.",
+   "narration": "and type: setup Beyond Your Desks.",
    "duration": 2.728,
    "emphasis": {
     "type": 1,
@@ -553,8 +553,8 @@
       "piece": "overlays/terminal",
       "theme": "ui/claude",
       "props": {
-       "command": "setup blotato contentskills",
-       "reply": "Setting up Blotato content skills…",
+       "command": "setup Beyond Your Desks",
+       "reply": "Setting up Beyond Your Desks…",
        "launchAt": 0,
        "typeAt": 0.312,
        "typeFor": 1.2,

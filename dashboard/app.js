@@ -52,7 +52,7 @@ const SAMPLE = '/library/_shared/sample/clip.mp4';
 const DJ_STILLS = {moments: '01', effects: '02', transitions: '03'};
 const sampleStill = category => h('img', {
   src: `/library/ui/instagram/assets/reels/${DJ_STILLS[category]}.jpg`,
-  alt: 'Beyond2Dex DJ sample',
+  alt: 'Beyond Your Desks DJ sample',
   loading: 'lazy',
 });
 const words = (await json('/library/_shared/sample/words.json')).words;

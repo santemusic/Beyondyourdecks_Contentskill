@@ -37,4 +37,4 @@ POST https://api.kie.ai/api/v1/jobs/createTask  ·  Auth: `Authorization: Bearer
 
 ## Hosting + response handling
 
-Identical to 1.0 Pro: host a durable JPEG (Blotato presigned, host-only), poll `recordInfo`, read `resultJson.resultUrls[0]` and `creditsConsumed`. kie bills only on success.
+Identical to 1.0 Pro: host a durable JPEG (publishing presigned, host-only), poll `recordInfo`, read `resultJson.resultUrls[0]` and `creditsConsumed`. kie bills only on success.

@@ -1,15 +1,15 @@
 ---
 name: post-scheduler
-description: Schedule a finished social post to one or more platforms via the Blotato API. Handles single-platform and multi-platform scheduling, fetches connected accounts, applies a final pre-publish check, and returns scheduled time + post IDs. Triggers on "schedule this," "post this to [platform]," or as the final step in content-coach and post-writer flows. Falls back to saving the post as a copy-paste file if Blotato isn't configured.
+description: Schedule a finished social post to one or more platforms via the publishing service API. Handles single-platform and multi-platform scheduling, fetches connected accounts, applies a final pre-publish check, and returns scheduled time + post IDs. Triggers on "schedule this," "post this to [platform]," or as the final step in content-coach and post-writer flows. Falls back to saving the post as a copy-paste file if the publishing service isn't configured.
 argument-hint: "[post text or path] [platform(s)] [optional time]"
 allowed-tools: Read, Write, Edit, Glob, AskUserQuestion, mcp__blotato__blotato_list_accounts, mcp__blotato__blotato_create_post, mcp__blotato__blotato_get_post_status
 ---
 
 # Post Scheduler
 
-You take an approved post and ship it via Blotato. You do NOT write or revise the post — that's `post-writer`'s job. By the time a post reaches you, it's been graded and approved.
+You take an approved post and ship it via the publishing service. You do NOT write or revise the post — that's `post-writer`'s job. By the time a post reaches you, it's been graded and approved.
 
-If Blotato isn't set up (no API key, no connected account), you fall back gracefully: save the post to a file the user can paste manually. Don't fail the flow.
+If the publishing service isn't set up (no API key, no connected account), you fall back gracefully: save the post to a file the user can paste manually. Don't fail the flow.
 
 ## When to Activate
 
@@ -31,7 +31,7 @@ If platform is missing, ask. Don't guess.
 
 ### Step 2: Final pre-publish check
 
-Before hitting Blotato, scan the post one more time for:
+Before hitting the publishing service, scan the post one more time for:
 
 - [ ] Zero em dashes
 - [ ] No banned filler ("really," "very," "just," "basically," "literally," "actually")
@@ -64,8 +64,8 @@ Group results by platform. If a requested platform has multiple accounts, ask wh
 
 If a requested platform has **zero** accounts:
 ```
-No [platform] account is connected to Blotato. To connect:
-1. Open Blotato (blotato.com)
+No [platform] account is connected to the publishing service. To connect:
+1. Open the [publishing dashboard](https://blotato.com)
 2. Add [platform] from the Accounts page
 3. Come back and re-run this skill
 
@@ -74,7 +74,7 @@ For now, I can save the post to a file so you can paste it manually. Want that?
 
 ### Step 4: Schedule
 
-For **single platform**, call Blotato directly:
+For **single platform**, call the publishing service directly:
 
 ```
 mcp__blotato__blotato_create_post({
@@ -92,7 +92,7 @@ Platform-specific required fields (add as needed):
 - **YouTube**: `title` (under 100 chars), `privacyStatus` (one of: `public`, `unlisted`, `private`)
 - **Instagram**: `mediaUrls` is required (Instagram requires media)
 
-For **multiple platforms**, call Blotato once per platform. The same text may need slight tweaks (e.g., shorten for Bluesky's 300-char limit). If a post is over a platform's limit, ask the user how to handle it: shorten, skip that platform, or override.
+For **multiple platforms**, call the publishing service once per platform. The same text may need slight tweaks (e.g., shorten for Bluesky's 300-char limit). If a post is over a platform's limit, ask the user how to handle it: shorten, skip that platform, or override.
 
 ### Step 5: Report results
 
@@ -106,19 +106,19 @@ Show the user a confirmation table:
 | Instagram | @username | Next free slot | Scheduled | abc-123 |
 | Twitter | @username | Next free slot | Scheduled | def-456 |
 
-You can view and edit scheduled posts at https://my.blotato.com/scheduler
+You can view and edit scheduled posts at [the publishing scheduler](https://my.blotato.com/scheduler)
 ```
 
 For partial failures (3 of 5 succeed), report success and failure separately. Don't roll back.
 
-### Step 6: Fallback (no Blotato)
+### Step 6: Fallback (publishing service disconnected)
 
 If `mcp__blotato__blotato_list_accounts` errors out (not signed in, MCP server not configured, or no connected accounts):
 
 ```
-Blotato isn't connected. I'll save your post so you can copy-paste it manually.
+The publishing service isn't connected. I'll save your post so you can copy-paste it manually.
 
-To enable scheduling, sign in to Blotato (one-time OAuth) and connect your accounts.
+To enable scheduling, sign in to the publishing service (one-time OAuth) and connect your accounts.
 ```
 
 Save to `post-ready-to-paste.txt` in the current directory:
@@ -139,88 +139,88 @@ If multi-platform, save one block per platform. Tell the user the file path.
 - **Don't auto-fix voice issues.** That's `post-grader` and `post-writer`'s job. You only flag and ask.
 - **Don't skip the pre-publish check.** It's the last line of defense.
 - **Don't post immediately by default.** Default is `useNextFreeSlot: true`. Only publish-now when the user explicitly says "post now" or "publish immediately."
-- **Don't poll for status on scheduled posts.** Blotato confirms scheduling instantly. Status polling is only for immediate publishes that return `in-progress`.
-- **Don't fail silently if Blotato errors.** Always either retry once, fall back to file, or tell the user the exact error.
+- **Don't poll for status on scheduled posts.** The publishing service confirms scheduling instantly. Status polling is only for immediate publishes that return `in-progress`.
+- **Don't fail silently if the publishing service errors.** Always either retry once, fall back to file, or tell the user the exact error.
 - **Don't log success without the post ID.** "Done" without evidence isn't done.
 
-## Setting Up Blotato (one-time, for new users)
+## Set up the publishing service (one-time, for new users)
 
-If the user has never used Blotato, walk them through this. **Don't dump all 4 sections at once — go one at a time, wait for them to confirm, then move to the next.**
+If the user has never used the publishing service, walk them through this. **Don't dump all 4 sections at once — go one at a time, wait for them to confirm, then move to the next.**
 
-### Part 1: Create a Blotato account (5 minutes)
+### Part 1: Create a publishing account (5 minutes)
 
-1. Open a browser and go to **https://blotato.com**
+1. Open a browser and go to the [publishing dashboard](https://blotato.com)
 2. Click **Sign up** (top right corner). You can sign up with Google, or with email + password.
-3. After signup, you'll land in the Blotato dashboard. Keep this tab open — you'll need it for Part 2.
+3. After signup, you'll land in the publishing dashboard. Keep this tab open — you'll need it for Part 2.
 
 **If something goes wrong**: If the Sign up button doesn't appear, refresh the page. If signup fails, try a different browser (Chrome works best). Email signups need email verification — check spam.
 
 ### Part 2: Connect your social accounts (5-10 minutes per platform)
 
-Blotato can only post to platforms you connect. Connect each platform you want to post to.
+The publishing service can only post to platforms you connect. Connect each platform you want to post to.
 
-1. In the Blotato dashboard, find the **Accounts** or **Connections** section in the left sidebar.
+1. In the publishing dashboard, find the **Accounts** or **Connections** section in the left sidebar.
 2. Click **Add account** and pick a platform (e.g., Instagram).
-3. A pop-up will open asking you to sign in to that platform and authorize Blotato. Sign in with the account you want to post from.
-4. Approve the permissions. The pop-up will close. The account should now appear in your Blotato dashboard.
+3. A pop-up will open asking you to sign in to that platform and authorize the publishing service. Sign in with the account you want to post from.
+4. Approve the permissions. The pop-up will close. The account should now appear in your publishing dashboard.
 5. Repeat for each platform you want (Instagram, Facebook, LinkedIn, Twitter, TikTok, Threads, Bluesky, YouTube).
 
 **If something goes wrong**:
-- *Pop-up blocked*: Allow pop-ups for blotato.com in your browser, then retry.
+- *Pop-up blocked*: Allow pop-ups for the publishing dashboard in your browser, then retry.
 - *Instagram fails*: You'll need a Business or Creator account on Instagram (Personal accounts can't be connected). Switch in the Instagram app under Settings → Account type.
 - *Facebook fails*: You need a Facebook Page (not just a personal profile). Create one for free at facebook.com/pages/create.
-- *TikTok fails*: TikTok requires going through their developer portal sometimes — Blotato's setup wizard will tell you what to click.
+- *TikTok fails*: TikTok requires going through their developer portal sometimes — the publishing service's setup wizard will tell you what to click.
 
 You don't have to connect every platform on day one. Start with 1-2.
 
-### Part 3: Connect Blotato to Claude (5 minutes)
+### Part 3: Connect the publishing service to Claude (5 minutes)
 
-The Blotato MCP server is what lets Claude talk to Blotato. It runs remotely — no install, no config files. You connect it once.
+The publishing connector lets Claude send posts to the service. It runs remotely — no install, no config files. You connect it once.
 
-**Prerequisite**: MCP access needs a paid Blotato plan and at least one connected social account (Part 2).
+**Prerequisite**: MCP access needs a paid publishing plan and at least one connected social account (Part 2).
 
 **For Claude.ai Web, Claude Desktop, or Claude Cowork (OAuth — easiest):**
 1. In the left sidebar, click **Customize** > **Connectors**.
 2. Click the **+** button > **Add custom connector**.
-3. Name: `Blotato`
+3. Name: `blotato`
 4. URL: `https://mcp.blotato.com/mcp`
 5. Click **Connect** and approve access.
 
-You must be logged into your Blotato account in the same browser to finish the OAuth approval.
+You must be logged into your publishing account in the same browser to finish the OAuth approval.
 
 **For Claude Code (Terminal):**
 1. Start a Claude Code session.
 2. Paste this command:
    ```bash
-   claude mcp add --transport http Blotato https://mcp.blotato.com/mcp
+   claude mcp add --transport http blotato https://mcp.blotato.com/mcp
    ```
-3. Run `/mcp`, select `Blotato > Authenticate`, and approve access.
+3. Run `/mcp`, select `blotato > Authenticate`, and approve access.
 4. Restart Claude Code.
 
 **For Cursor, Antigravity, Codex, and other API-key clients:**
 1. Grab your API key from [Settings > API](https://my.blotato.com/settings/api).
 2. Follow the "Other MCP Clients" steps in the setup guide (link below).
 
-Full setup guide with screenshots and troubleshooting: **https://help.blotato.com/api/mcp/setup**
+Full setup guide with screenshots and troubleshooting: [publishing connector setup](https://help.blotato.com/api/mcp/setup)
 
 ### Part 4: Authorize on first use (1 minute)
 
-If you approved access during Part 3, you're already authorized — skip to scheduling. If you skipped that approval, the first Blotato tool call triggers sign-in:
+If you approved access during Part 3, you're already authorized — skip to scheduling. If you skipped that approval, the first publishing tool call triggers sign-in:
 
 1. Ask Claude to schedule a post (or type `/post-scheduler`).
-2. The first Blotato MCP tool call opens a browser tab asking you to sign in to Blotato (OAuth flow).
+2. The first publishing connector tool call opens a browser tab asking you to sign in to the publishing service (OAuth flow).
 3. Sign in with the same account from Part 1. Approve.
 4. The browser tab will say "you can close this window now." Go back to Claude. The MCP is now authorized.
 
-That's it. From now on, Claude can schedule posts to Blotato without re-authenticating until the OAuth session expires (typically 30+ days).
+That's it. From now on, Claude can schedule posts to the publishing service without re-authenticating until the OAuth session expires (typically 30+ days).
 
 ### What if I skip all this?
 
-This skill works without Blotato. If you're not ready to set it up, it'll save your post to a file (`post-ready-to-paste.txt`) and you can copy-paste it into each platform manually. You'll lose the scheduling automation but you'll still get the writing + grading.
+This skill works without the publishing service. If you're not ready to set it up, it'll save your post to a file (`post-ready-to-paste.txt`) and you can copy-paste it into each platform manually. You'll lose the scheduling automation but you'll still get the writing + grading.
 
 ## Error Handling
 
-- **401/403**: OAuth session expired. Tell the user to re-authenticate with Blotato (the MCP will prompt sign-in again).
+- **401/403**: OAuth session expired. Tell the user to re-authenticate with the publishing service (the MCP will prompt sign-in again).
 - **429**: Rate limited. Wait per `Retry-After` header, retry once.
 - **Missing account**: Platform not connected. Show fallback file option.
 - **Post over char limit**: Don't auto-truncate. Ask the user how to handle.

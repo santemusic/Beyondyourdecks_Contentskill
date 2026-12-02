@@ -7,7 +7,7 @@ Only finished, approved work goes here. Drafts and test renders stay in `project
 
 | Folder | What it is |
 |---|---|
-| `showcase/` | The three Beyond2Dex DJ contact sheets shown in the repository README and dashboard gallery |
+| `showcase/` | The three Beyond Your Desks DJ contact sheets shown in the repository README and dashboard gallery |
 | `reels/` | Finished reels: whole videos made with this pipeline |
 
 Videos are stored with Git LFS (see `.gitattributes`).
